@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thread of Change - Tekstil Atıkları Farkındalık Platformu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2d5016;
+            --secondary-color: #4a7c59;
+            --accent-color: #8fbc8f;
+            --warning-color: #ff6b6b;
+            --success-color: #51cf66;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #2d5016 100%);
+            --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin-left: auto;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+            background: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 5px 15px rgba(45, 80, 22, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 140px;
+            box-sizing: border-box;
+            width: 100%;
+            overflow-x: hidden;
+            padding-bottom: 40px;
+            padding: 2rem 0;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            color: white;
+            padding: 5rem 0;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.03) 10px,
+                rgba(255, 255, 255, 0.03) 20px
+            );
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+            to { text-shadow: 0 0 30px rgba(255, 255, 255, 0.8); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        /* Countdown */
+        .countdown-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .countdown-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            min-width: 100px;
+            box-shadow: 0 10px 25px rgba(45, 80, 22, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .celebration {
+            font-size: 2rem;
+            color: var(--success-color);
+            font-weight: bold;
+            text-align: center;
+            padding: 2rem;
+            animation: celebrate 2s ease-in-out infinite;
+        }
+
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Daily Fact */
+        .daily-fact {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 248, 255, 0.95));
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--card-shadow);
+            position: relative;
+        }
+
+        .daily-fact h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .fact-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+
+        /* Content Controls */
+        .content-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100vw;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid var(--accent-color);
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid var(--accent-color);
+            border-radius: 25px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            color: white;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .filter-select {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--accent-color);
+            border-radius: 15px;
+            background: white;
+            color: var(--primary-color);
+            font-weight: 600;
+            min-width: 120px;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--accent-color);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-category {
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .card-author {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-content {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            background: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 2px solid rgba(143, 188, 143, 0.2);
+        }
+
+        .votes {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .vote-btn {
+            background: none;
+            border: 2px solid var(--accent-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vote-btn:hover {
+            background: var(--accent-color);
+            transform: scale(1.1);
+            color: white;
+        }
+
+        .vote-count {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            min-width: 30px;
+            text-align: center;
+        }
+
+        /* Collaboration Cards */
+        .collab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .collab-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .collab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .collab-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .collab-description {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .collab-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-tag {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .collab-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .collab-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        /* Messages */
+        .message {
+            position: fixed;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            font-weight: 600;
+            z-index: 3000;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .message.success {
+            background: rgba(81, 207, 102, 0.95);
+            color: white;
+        }
+
+        .message.error {
+            background: rgba(255, 107, 107, 0.95);
+            color: white;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 2% auto;
+            padding: 1rem 0.5rem;
+            border-radius: 25px;
+            width: 98vw;
+            max-width: 340px;
+            position: relative;
+            max-height: 98vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--warning-color);
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(143, 188, 143, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .file-upload {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            cursor: pointer;
+            background: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: none;
+            font-weight: 600;
+        }
+
+        .file-upload:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .file-upload input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        /* Section Navigation */
+        .section-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .section-nav-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--accent-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .section-nav-btn:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 100vw !important;
+                max-width: 100vw !important;
+                min-width: 0 !important;
+                padding: 0.5rem 0.1rem !important;
+                left: 0 !important;
+                right: 0 !important;
+                border-radius: 0 !important;
+                box-sizing: border-box !important;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                z-index: 1001;
+                width: 100vw;
+                box-sizing: border-box;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .countdown {
+                gap: 1rem;
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+            .content-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-box {
+                max-width: none;
+            }
+            .filter-group {
+                justify-content: space-between;
+            }
+            main.container {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div id="topBar" style="background:rgba(255,255,255,0.95);padding:0.5rem 0 0.5rem 0;text-align:right;display:flex;align-items:center;gap:1rem;justify-content:flex-end;">
+            <select id="languageSelect" style="padding:0.5rem 1rem;border-radius:20px;font-weight:600;">
+                <option value="tr">Türkçe</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="es">Español</option>
+                <option value="ar">العربية</option>
+                <option value="de">Deutsch</option>
+                <option value="zh">中文</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+            </select>
+            <button id="darkModeToggle" style="padding:0.5rem 1.2rem;border-radius:20px;font-weight:600;background:#2d5016;color:white;border:none;cursor:pointer;">🌙 Karanlık Mod</button>
+        </div>
+        <nav class="container">
+            <a href="#" class="logo" onclick="showSection('anasayfa')" style="gap:0.7rem;">
+                <span style="display:inline-block;width:38px;height:38px;background:linear-gradient(135deg,#8fbc8f,#2d5016);border-radius:50%;box-shadow:0 2px 8px #0001;position:relative;">
+                    <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;">
+                        <ellipse cx="19" cy="19" rx="15" ry="15" fill="#fff" fill-opacity="0.7"/>
+                        <path d="M19 28c-4-2-7-6-7-10 0-3 2-5 5-5 1.5 0 2.5 1 2 2.5C18 18 22 18 22 13c0-2-2-4-5-4-5 0-9 4-9 9 0 6 5 11 11 11s11-5 11-11c0-2-1-4-3-5" stroke="#2d5016" stroke-width="2" fill="none"/>
+                    </svg>
+                </span>
+                <span style="font-weight:bold;font-size:2rem;color:var(--primary-color);letter-spacing:1px;">Thread of Change</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showSection('anasayfa')" class="nav-link">🏠 Ana Sayfa</a></li>
+                <li><a href="#" onclick="showSection('projeler')" class="nav-link">🛠️ Projeler</a></li>
+                <li><a href="#" onclick="showSection('yazilar')" class="nav-link">📝 Yazılar</a></li>
+                <li><a href="#" onclick="showSection('sanat')" class="nav-link">🎨 Sanat</a></li>
+                <li><a href="#" onclick="showSection('fikirler')" class="nav-link">💡 Fikirler</a></li>
+                <li><a href="#" onclick="showSection('isbirligi')" class="nav-link">🤝 İş Birliği</a></li>
+                <li><a href="#" onclick="showSection('bilgi')" class="nav-link">📚 Bilgi</a></li>
+                <li><a href="#" onclick="showSection('sss')" class="nav-link">❓ SSS</a></li>
+                <li><a href="#" onclick="showSection('hakkimizda')" class="nav-link">ℹ️ Hakkımızda</a></li>
+                <li><a href="#" onclick="showSection('iletisim')" class="nav-link">📞 İletişim</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <a href="#" class="btn btn-secondary" onclick="openModal('loginModal')">
+                    <span>👤</span> Giriş Yap
+                </a>
+                <a href="#" class="btn btn-primary" onclick="openModal('registerModal')">
+                    <span>✨</span> Kayıt Ol
+                </a>
+            </div>
+            <button class="mobile-menu" onclick="toggleMobileMenu()">☰</button>
+        </nav>
+     
+    </header>
+
+    <main class="container">
+        <section id="anasayfa" class="section">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Tekstil Atıklarına Karşı Birlikte Hareket Edelim</h1>
+                    <p>Dünyamızı ve canlıları tehdit eden tekstil atıkları hakkında farkındalık yaratıyor, yaratıcı çözümler geliştiriyor ve birlikte hareket ediyoruz.</p>
+                    <a href="#" class="btn btn-primary" onclick="showSection('projeler')">
+                        <span>🚀</span> Projenizi Paylaşın
+                    </a>
+                    <div style="background:rgba(255,255,255,0.95);color:#2d5016;padding:1.5rem 2rem;margin:2rem auto 0 auto;max-width:700px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,0.05);font-size:1.1rem;">
+                        <b>Tekstil Atıklarının Zararları ve Çözüm Yolları</b><br><br>
+                        Tekstil atıkları, doğada çözünmesi yüzyıllar sürebilen sentetik lifler ve kimyasal boyalar nedeniyle toprak ve su kirliliğine yol açar. Yanlış bertaraf edilen atıklar, ekosistemi ve canlı yaşamını tehdit eder. <br><br>
+                        <b>Atıkların Yok Edilmesi ve Geri Dönüşüm</b><br>
+                        Tekstil atıklarının en doğru şekilde yok edilmesi için geri dönüşüm ve yeniden kullanım büyük önem taşır. Kullanılmayan giysiler bağışlanabilir, kumaşlar yeni ürünlere dönüştürülebilir veya geri dönüşüm tesislerinde hammaddeye çevrilebilir. Her bireyin atıklarını bilinçli şekilde yönetmesi, sürdürülebilir bir gelecek için atılacak en önemli adımlardan biridir.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-card">
+                    <span class="stat-icon">🌍</span>
+                    <div class="stat-number">92M</div>
+                    <div class="stat-label">Ton Yıllık Atık</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">💧</span>
+                    <div class="stat-number">2700L</div>
+                    <div class="stat-label">Su/T-shirt</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⚡</span>
+                    <div class="stat-number">%10</div>
+                    <div class="stat-label">Karbon Emisyonu</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">♻️</span>
+                    <div class="stat-number">%85</div>
+                    <div class="stat-label">Çöpe Giden</div>
+                </div>
+            </div>
+
+            <div class="countdown-section">
+                <h2>🌍 Dünya Temizlik Gününe Kalan Süre</h2>
+                <p style="color:#2d5016;font-size:1.15rem;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto;">
+                    Her saniye, doğa ve tüm canlılar için bir umut!<br>
+                    Bu platformda yer alarak, sadece tekstil atıklarını azaltmakla kalmıyor; çevreyi, insanları ve geleceğimizi koruma yolunda önemli bir sorumluluk üstleniyorsunuz.<br>
+                    Unutmayın, küçük bir adım bile büyük değişimlerin başlangıcıdır. Siz de bu değişimin bir parçasısınız!
+                </p>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">0</span>
+                        <span>Gün</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">0</span>
+                        <span>Saat</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">0</span>
+                        <span>Dakika</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">0</span>
+                        <span>Saniye</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="daily-fact">
+                <h3>📊 Günün Bilgisi</h3>
+                <div class="fact-content" id="dailyFact">
+                    Her yıl dünyada 92 milyon ton tekstil atığı üretiliyor. Bu miktar, her saniye bir çöp kamyonu dolusu tekstil atığının çöplüğe gönderilmesi anlamına geliyor.
+                </div>
+            </div>
+        </section>
+
+        <section id="projeler" class="section">
+            <div class="section-header">
+                <h1>🛠️ Yenilikçi Projeler</h1>
+                <p>Topluluğumuz tarafından geliştirilen, tekstil atıklarını dönüştüren ilham verici projelere göz atın.</p>
+            </div>
+            <div class="content-grid">
+                <div class="content-card" onclick="openProjectModal('proje1')" style="cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Geri Dönüşüm Çantası" class="card-image">
+                    <div class="card-header">
+                        <span class="card-title">Geri Dönüşümden Çanta</span>
+                        <span class="card-category" style="background:#8fbc8f;">Aksesuar</span>
+                    </div>
+                    <div class="card-author">Hazırlayan: Elif Yılmaz</div>
+                    <div class="card-content">Kullanılmayan tişörtlerden elde edilen kumaşlarla çevre dostu alışveriş çantaları üretildi...</div>
+                </div>
+                <div class="content-card" onclick="openProjectModal('proje2')" style="cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Patchwork Battaniye" class="card-image">
+                    <div class="card-header">
+                        <span class="card-title">Patchwork Battaniye</span>
+                        <span class="card-category" style="background:#4a7c59;">Ev Tekstili</span>
+                    </div>
+                    <div class="card-author">Hazırlayan: Ahmet Demir</div>
+                    <div class="card-content">Farklı renk ve dokudaki tekstil atıklarıyla benzersiz bir patchwork battaniye tasarlandı...</div>
+                </div>
+            </div>
+            <!-- Proje Detay Modalları -->
+            <div id="proje1-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('proje1-modal')">&times;</span>
+                    <h2>Geri Dönüşümden Çanta</h2>
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Geri Dönüşüm Çantası" style="width:100%;max-width:350px;border-radius:20px;margin-bottom:1rem;">
+                    <p><b>Kategori:</b> Aksesuar</p>
+                    <p><b>Hazırlayan:</b> Elif Yılmaz</p>
+                    <p>Kullanılmayan tişörtlerden elde edilen kumaşlarla çevre dostu alışveriş çantaları üretildi. Bu proje kapsamında, eski tişörtler önce dikkatlice kesildi ve sağlam dikişlerle alışveriş çantalarına dönüştürüldü. Çantalar hem dayanıklı hem de tekrar tekrar kullanılabilir şekilde tasarlandı. Proje, atık tekstil ürünlerinin yeniden değerlendirilmesini teşvik ediyor ve topluluk üyelerine sürdürülebilir yaşam konusunda ilham veriyor. Ayrıca, atölye çalışmalarıyla katılımcılara geri dönüşümün önemi uygulamalı olarak anlatıldı.</p>
+                </div>
+            </div>
+            <div id="proje2-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('proje2-modal')">&times;</span>
+                    <h2>Patchwork Battaniye</h2>
+                    <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Patchwork Battaniye" style="width:100%;max-width:350px;border-radius:20px;margin-bottom:1rem;">
+                    <p><b>Kategori:</b> Ev Tekstili</p>
+                    <p><b>Hazırlayan:</b> Ahmet Demir</p>
+                    <p>Farklı renk ve dokudaki tekstil atıkları bir araya getirilerek benzersiz bir patchwork battaniye tasarlandı. Her bir parça özenle seçildi ve birleştirildi. Bu proje, hem sürdürülebilirliği hem de el emeğinin değerini vurguluyor. Kullanılan kumaşlar arasında eski gömlekler, tişörtler ve masa örtüleri de yer aldı. Sonuçta ortaya çıkan battaniye, hem sıcak tutan hem de estetik açıdan dikkat çeken bir ürün oldu. Proje, evdeki atıkların yaratıcı şekilde değerlendirilmesine güzel bir örnek sunuyor.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="yazilar" class="section">
+            <div class="section-header">
+                <h1>📝 Bilgilendirici Yazılar</h1>
+                <p>Sürdürülebilir moda, geri dönüşüm ve tekstil atıklarının etkileri hakkında makaleler, şiirler, hikayeler ve denemeler.</p>
+            </div>
+            <div class="content-grid">
+                <div class="content-card" onclick="openProjectModal('yazi1')" style="cursor:pointer;">
+                    <div class="card-header">
+                        <span class="card-title">Atık Kumaşlar (Şiir)</span>
+                        <span class="card-category" style="background:#8fbc8f;">Şiir</span>
+                    </div>
+                    <div class="card-author">Yazan: Melis Aksoy</div>
+                    <div class="card-content" style="font-style:italic;">Bir köşede unutulmuş renkli kumaşlar...<br><span style="color:#2d5016;font-size:0.95em;">Devamı için tıklayın</span></div>
+                </div>
+                <div class="content-card" onclick="openProjectModal('yazi2')" style="cursor:pointer;">
+                    <div class="card-header">
+                        <span class="card-title">Eski Gömleğin Hikayesi</span>
+                        <span class="card-category" style="background:#4a7c59;">Hikaye</span>
+                    </div>
+                    <div class="card-author">Yazan: Cem Yıldız</div>
+                    <div class="card-content">Bir zamanlar sevilen bir gömlek, yıllar sonra bir çocuğun oyuncak ayısına dönüşür...</div>
+                </div>
+                <div class="content-card" onclick="openProjectModal('yazi3')" style="cursor:pointer;">
+                    <div class="card-header">
+                        <span class="card-title">Dönüşüm Üzerine (Deneme)</span>
+                        <span class="card-category" style="background:#ffb347;">Deneme</span>
+                    </div>
+                    <div class="card-author">Yazan: Ayşe Demir</div>
+                    <div class="card-content">Dönüşüm, sadece nesnelerin değil, insanların da hikayesidir...</div>
+                </div>
+                <div class="content-card" onclick="openProjectModal('yazi4')" style="cursor:pointer;">
+                    <div class="card-header">
+                        <span class="card-title">Tekstil Atıklarının Çevreye Etkisi</span>
+                        <span class="card-category" style="background:#8fbc8f;">Makale</span>
+                    </div>
+                    <div class="card-author">Yazar: Zeynep Korkmaz</div>
+                    <div class="card-content">Tekstil atıkları, su ve toprak kirliliğine yol açarak ekosistemi tehdit ediyor...</div>
+                </div>
+            </div>
+            <!-- Yazı Detay Modalları -->
+            <div id="yazi1-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('yazi1-modal')">&times;</span>
+                    <h2>Atık Kumaşlar (Şiir)</h2>
+                    <p style="font-style:italic;">Bir köşede unutulmuş renkli kumaşlar<br>Her biri bir anı, bir umut, bir düş<br>Yeniden hayat bulur ellerde<br>Atık değil, yeni bir başlangıçtır her biri.<br><br>Her dikişte geçmişin izleri, her parçada yeni bir umut saklı. Kumaşlar birleşirken, anılar da birleşir ve yeni bir hikaye başlar. Bu şiir, atıkların aslında yeni başlangıçlara dönüşebileceğini anlatıyor.</p>
+                    <p><b>Yazan:</b> Melis Aksoy</p>
+                </div>
+            </div>
+            <div id="yazi2-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('yazi2-modal')">&times;</span>
+                    <h2>Eski Gömleğin Hikayesi</h2>
+                    <p>Bir zamanlar sevilen bir gömlek, yıllar sonra bir çocuğun oyuncak ayısına dönüşür. Her dikişte yeni bir sevgi, her parçada yeni bir anı saklıdır. Bu hikaye, eski eşyaların duygusal değerini ve geri dönüşümün hayatımıza kattığı anlamı vurgular. Gömleğin yolculuğu, bir çocuğun mutluluğuna dönüşürken, sürdürülebilirliğin de önemini gözler önüne seriyor.</p>
+                    <p><b>Yazan:</b> Cem Yıldız</p>
+                </div>
+            </div>
+            <div id="yazi3-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('yazi3-modal')">&times;</span>
+                    <h2>Dönüşüm Üzerine (Deneme)</h2>
+                    <p>Dönüşüm, sadece nesnelerin değil, insanların da hikayesidir. Bir tişörtün yolculuğu, bizim de değişimimize ayna tutar. Her dönüşüm, yeni bir başlangıç ve farkındalık yaratır. Bu deneme, sürdürülebilirliğin bireysel ve toplumsal etkilerini sorguluyor.</p>
+                    <p><b>Yazan:</b> Ayşe Demir</p>
+                </div>
+            </div>
+            <div id="yazi4-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('yazi4-modal')">&times;</span>
+                    <h2>Tekstil Atıklarının Çevreye Etkisi</h2>
+                    <p>Tekstil atıkları, su ve toprak kirliliğine yol açarak ekosistemi tehdit ediyor. Bu yazıda, tekstil atıklarının çevreye olan etkileri ve çözüm önerileri detaylıca ele alınıyor. Geri dönüşüm yöntemleri, bireysel sorumluluklar ve toplumsal farkındalık için yapılabilecekler örneklerle anlatılıyor.</p>
+                    <p><b>Yazar:</b> Zeynep Korkmaz</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sanat" class="section">
+            <div class="section-header">
+                <h1>🎨 Atıktan Sanata</h1>
+                <p>Tekstil atıklarının sanat eserlerine dönüştüğü yaratıcı ve estetik çalışmaları keşfedin.</p>
+            </div>
+            <div class="content-grid">
+                <div class="content-card" onclick="openProjectModal('sanat1')" style="cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=400&q=80" alt="Tekstil Tablo" class="card-image"> <!-- Gerçek tekstil/patchwork görseli -->
+                    <div class="card-header">
+                        <span class="card-title">Atık Kumaşlardan Tablo</span>
+                        <span class="card-category" style="background:#8fbc8f;">Çizim</span>
+                    </div>
+                    <div class="card-author">Sanatçı: Derya Kılıç</div>
+                    <div class="card-content">Farklı renk ve dokudaki tekstil atıkları bir araya getirilerek soyut bir tablo oluşturuldu. Her parça, yeni bir hikaye anlatıyor.</div>
+                </div>
+                <div class="content-card" onclick="openProjectModal('sanat2')" style="cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80" alt="Heykel" class="card-image"> <!-- Heykel görseli -->
+                    <div class="card-header">
+                        <span class="card-title">Geri Dönüşüm Heykeli</span>
+                        <span class="card-category" style="background:#4a7c59;">Heykel</span>
+                    </div>
+                    <div class="card-author">Sanatçı: Mert Yıldız</div>
+                    <div class="card-content">Kullanılmayan kumaş ve ipliklerden yapılan bu heykel, sürdürülebilir sanatın güzel bir örneği.</div>
+                </div>
+                <div class="content-card" onclick="openProjectModal('sanat3')" style="cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" alt="Müzik Aleti" class="card-image"> <!-- Müzik aleti görseli -->
+                    <div class="card-header">
+                        <span class="card-title">Atıktan Melodi</span>
+                        <span class="card-category" style="background:#ffb347;">Müzik</span>
+                    </div>
+                    <div class="card-author">Besteci: Zeynep Arslan</div>
+                    <div class="card-content">Tekstil atıklarının çıkardığı seslerden ilham alınarak bestelenen kısa bir müzik parçası. <span style='color:#2d5016;text-decoration:underline;'>Dinle</span></div>
+                </div>
+            </div>
+            <!-- Sanat Detay Modalları -->
+            <div id="sanat1-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('sanat1-modal')">&times;</span>
+                    <h2>Atık Kumaşlardan Tablo</h2>
+                    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=400&q=80" alt="Tekstil Tablo" style="width:100%;max-width:350px;border-radius:20px;margin-bottom:1rem;">
+                    <p><b>Sanatçı:</b> Derya Kılıç</p>
+                    <p>Farklı renk ve dokudaki tekstil atıkları bir araya getirilerek soyut bir tablo oluşturuldu. Her parça, yeni bir hikaye anlatıyor.</p>
+                </div>
+            </div>
+            <div id="sanat2-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('sanat2-modal')">&times;</span>
+                    <h2>Geri Dönüşüm Heykeli</h2>
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80" alt="Heykel" style="width:100%;max-width:350px;border-radius:20px;margin-bottom:1rem;">
+                    <p><b>Sanatçı:</b> Mert Yıldız</p>
+                    <p>Kullanılmayan kumaş ve ipliklerden yapılan bu heykel, sürdürülebilir sanatın güzel bir örneği.</p>
+                </div>
+            </div>
+            <div id="sanat3-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('sanat3-modal')">&times;</span>
+                    <h2>Atıktan Melodi</h2>
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" alt="Müzik Aleti" style="width:100%;max-width:350px;border-radius:20px;margin-bottom:1rem;">
+                    <p><b>Besteci:</b> Zeynep Arslan</p>
+                    <p>Tekstil atıklarının çıkardığı seslerden ilham alınarak bestelenen kısa bir müzik parçası.</p>
+                    <audio controls style="width:100%;margin-top:1rem;">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        Tarayıcınız ses öğesini desteklemiyor.
+                    </audio>
+                </div>
+            </div>
+        </section>
+        
+        <section id="fikirler" class="section">
+            <div class="section-header">
+                <h1>💡 Parlak Fikirler</h1>
+                <p>Tekstil atıklarını azaltmak ve yeniden kullanmak için topluluğumuzun paylaştığı pratik ve yaratıcı proje önerileri.</p>
+            </div>
+            <div class="content-grid">
+                <div class="content-card" style="background:white;color:#2d5016;min-width:220px;max-width:320px;">
+                    <div class="card-header">
+                        <span class="card-title">Atık Tişörtten Bez Çanta</span>
+                    </div>
+                    <div class="card-content">Kullanılmayan tişörtleri kesip dikerek alışveriş çantası yapılabilir. Hem pratik hem çevreci!</div>
+                    <div class="card-author" style="margin-top:1rem;font-size:0.95rem;">Paylaşan: <b>Elif Yılmaz</b></div>
+                </div>
+                <div class="content-card" style="background:white;color:#2d5016;min-width:220px;max-width:320px;">
+                    <div class="card-header">
+                        <span class="card-title">Kumaş Artıklarından Oyuncak</span>
+                    </div>
+                    <div class="card-content">Küçük kumaş parçaları doldurularak çocuklar için yumuşak oyuncaklar üretilebilir.</div>
+                    <div class="card-author" style="margin-top:1rem;font-size:0.95rem;">Paylaşan: <b>Ali Demir</b></div>
+                </div>
+                <div class="content-card" style="background:white;color:#2d5016;min-width:220px;max-width:320px;">
+                    <div class="card-header">
+                        <span class="card-title">Eski Kotlardan Organizer</span>
+                    </div>
+                    <div class="card-content">Eski kot pantolonların ceplerini kesip duvara asarak pratik organizerler yapılabilir.</div>
+                    <div class="card-author" style="margin-top:1rem;font-size:0.95rem;">Paylaşan: <b>Ayşe Korkmaz</b></div>
+                </div>
+                <div class="content-card" style="background:white;color:#2d5016;min-width:220px;max-width:320px;">
+                    <div class="card-header">
+                        <span class="card-title">Tekstil Atıklarından Paspas</span>
+                    </div>
+                    <div class="card-content">Farklı kumaş şeritleri örülerek dayanıklı ve renkli paspaslar elde edilebilir.</div>
+                    <div class="card-author" style="margin-top:1rem;font-size:0.95rem;">Paylaşan: <b>Mehmet Yıldız</b></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="isbirligi" class="section">
+            <div class="section-header">
+                <h1>🤝 İş Birliği ve Ortaklıklar</h1>
+                <p>Bu bölümde, bu platformda tanışan kişilerin birlikte oluşturduğu projeleri görebilirsiniz. Kartlara tıklayarak detaylara ulaşabilirsiniz.</p>
+            </div>
+            <div class="content-grid">
+                <div class="content-card" onclick="openProjectModal('isbirligi1')" style="cursor:pointer;">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John" class="card-image">
+                    <div class="card-header">
+                        <span class="card-title">Geri Dönüşüm Atölyesi</span>
+                        <span class="card-category" style="background:#8fbc8f;">John & Ali & Ayşe</span>
+                    </div>
+                    <div class="card-content">Bu atölye, platformda tanışan John, Ali ve Ayşe'nin birlikte başlattığı bir geri dönüşüm projesidir. Katılımcılar, tekstil atıklarından yeni ürünler üretmeyi öğreniyor.</div>
+                </div>
+                <div class="content-card" onclick="openProjectModal('isbirligi2')" style="cursor:pointer;">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Elena" class="card-image">
+                    <div class="card-header">
+                        <span class="card-title">Sürdürülebilir Moda Paneli</span>
+                        <span class="card-category" style="background:#4a7c59;">Elena & Mehmet</span>
+                    </div>
+                    <div class="card-content">Elena ve Mehmet'in başlattığı bu panelde, sürdürülebilir moda ve tekstil atıklarının azaltılması üzerine konuşmalar yapılıyor.</div>
+                </div>
+            </div>
+            <!-- İş Birliği Detay Modalları -->
+            <div id="isbirligi1-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('isbirligi1-modal')">&times;</span>
+                    <h2>Geri Dönüşüm Atölyesi</h2>
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John" style="width:100%;max-width:200px;border-radius:20px;margin-bottom:1rem;">
+                    <p><b>Katılımcılar:</b> John, Ali, Ayşe</p>
+                    <p>Bu atölye, platformda tanışan John, Ali ve Ayşe'nin birlikte başlattığı bir geri dönüşüm projesidir. Katılımcılar, tekstil atıklarından yeni ürünler üretmeyi öğreniyor.</p>
+                </div>
+            </div>
+            <div id="isbirligi2-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('isbirligi2-modal')">&times;</span>
+                    <h2>Sürdürülebilir Moda Paneli</h2>
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Elena" style="width:100%;max-width:200px;border-radius:20px;margin-bottom:1rem;">
+                    <p><b>Katılımcılar:</b> Elena, Mehmet</p>
+                    <p>Elena ve Mehmet'in başlattığı bu panelde, sürdürülebilir moda ve tekstil atıklarının azaltılması üzerine konuşmalar yapılıyor.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="bilgi" class="section">
+            <div class="section-header">
+                <h1>📚 Bilgi Havuzu</h1>
+                <p>Topluluğumuzun üyeleri tarafından paylaşılan, tekstil atıkları ve sürdürülebilirlik hakkında pratik bilgiler ve kaynaklar.</p>
+            </div>
+            <div class="content-grid">
+                <div class="content-card" style="background:white;color:#2d5016;min-width:220px;max-width:340px;">
+                    <div class="card-header">
+                        <span class="card-title">Tekstil Atıkları Nedir?</span>
+                    </div>
+                    <div class="card-content">Tekstil atıkları; üretim, kullanım veya tüketim sonrası ortaya çıkan, tekrar kullanılmayan veya geri dönüştürülmeyen tekstil ürünleridir. Bu atıklar, çevre kirliliğine ve doğal kaynakların tükenmesine yol açar.</div>
+                    <div class="card-author" style="margin-top:1rem;font-size:0.95rem;">Paylaşan: <b>Elif Yılmaz</b></div>
+                </div>
+                <div class="content-card" style="background:white;color:#2d5016;min-width:220px;max-width:340px;">
+                    <div class="card-header">
+                        <span class="card-title">Geri Dönüşümün Önemi</span>
+                    </div>
+                    <div class="card-content">Tekstil atıklarının geri dönüştürülmesi, hem çevreyi korur hem de ekonomik değer yaratır. Geri dönüşüm sayesinde su ve enerji tasarrufu sağlanır, karbon ayak izi azalır.</div>
+                    <div class="card-author" style="margin-top:1rem;font-size:0.95rem;">Paylaşan: <b>Ali Demir</b></div>
+                </div>
+                <div class="content-card" style="background:white;color:#2d5016;min-width:220px;max-width:340px;">
+                    <div class="card-header">
+                        <span class="card-title">Sürdürülebilir Moda</span>
+                    </div>
+                    <div class="card-content">Sürdürülebilir moda, çevreye ve topluma duyarlı üretim ve tüketim süreçlerini kapsar. Geri dönüştürülmüş malzemelerden yapılan ürünler, doğa dostu boyalar ve etik üretim bu yaklaşımın temelini oluşturur.</div>
+                    <div class="card-author" style="margin-top:1rem;font-size:0.95rem;">Paylaşan: <b>Ayşe Korkmaz</b></div>
+                </div>
+                <div class="content-card" style="background:white;color:#2d5016;min-width:220px;max-width:340px;">
+                    <div class="card-header">
+                        <span class="card-title">Kaynaklar</span>
+                    </div>
+                    <div class="card-content">
+                        <ul style="margin-left:1.5rem;">
+                            <li><a href="https://www.unep.org/news-and-stories/story/putting-brakes-fast-fashion" target="_blank">UNEP: Fast Fashion'ın Çevreye Etkisi</a></li>
+                            <li><a href="https://www.wwf.org.tr/" target="_blank">WWF Türkiye: Tekstil ve Sürdürülebilirlik</a></li>
+                            <li><a href="https://www.textileexchange.org/" target="_blank">Textile Exchange</a></li>
+                        </ul>
+                    </div>
+                    <div class="card-author" style="margin-top:1rem;font-size:0.95rem;">Paylaşan: <b>Mehmet Yıldız</b></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sss" class="section">
+            <div class="section-header">
+                <h1>❓ SSS - Sıkça Sorulan Sorular</h1>
+                <p><b>SSS</b> (Sıkça Sorulan Sorular), kullanıcılarımızın platformumuz ve tekstil atıkları hakkında en çok merak ettiği konulara hızlıca ulaşmasını sağlar. Aşağıda hem platformumuz hem de genel olarak tekstil atıklarıyla ilgili önemli soruların yanıtlarını bulabilirsiniz. Daha fazla bilgi için <a href="#" onclick="showSection('bilgi')" style="color:#2d5016;text-decoration:underline;">Bilgi</a> bölümünü ziyaret edebilirsiniz.</p>
+            </div>
+            <div style="max-width:700px;margin:0 auto;">
+                <details style="margin-bottom:1.5rem;background:white;padding:1rem 1.5rem;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+                    <summary style="font-weight:bold;cursor:pointer;">Thread of Change nedir?</summary>
+                    <div>Tekstil atıklarının çevreye olan etkilerine dikkat çekmek ve sürdürülebilir çözümler geliştirmek amacıyla kurulmuş bir farkındalık platformudur.</div>
+                </details>
+                <details style="margin-bottom:1.5rem;background:white;padding:1rem 1.5rem;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+                    <summary style="font-weight:bold;cursor:pointer;">Projelerimi nasıl paylaşabilirim?</summary>
+                    <div>Ana sayfadaki "Projenizi Paylaşın" butonuna tıklayarak veya iletişim bölümünden bize ulaşarak projenizi paylaşabilirsiniz.</div>
+                </details>
+                <details style="margin-bottom:1.5rem;background:white;padding:1rem 1.5rem;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+                    <summary style="font-weight:bold;cursor:pointer;">Platforma üye olmak zorunlu mu?</summary>
+                    <div>Hayır, içerikleri görüntülemek için üye olmanız gerekmez. Ancak proje paylaşmak veya yorum yapmak için üye olmanız gerekmektedir.</div>
+                </details>
+                <details style="margin-bottom:1.5rem;background:white;padding:1rem 1.5rem;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+                    <summary style="font-weight:bold;cursor:pointer;">Tekstil atıklarını nasıl azaltabilirim?</summary>
+                    <div>Geri dönüşüm, yeniden kullanım ve sürdürülebilir moda tercihleriyle tekstil atıklarını azaltabilirsiniz. Blog yazılarımızda detaylı öneriler bulabilirsiniz.</div>
+                </details>
+            </div>
+        </section>
+
+        <section id="hakkimizda" class="section">
+            <div class="section-header">
+                <h1>ℹ️ Hakkımızda</h1>
+                <p>Thread of Change, tekstil atıklarının çevreye olan etkilerine dikkat çekmek ve sürdürülebilir çözümler geliştirmek amacıyla kurulmuş bir farkındalık platformudur. Topluluğumuz; projeler, yazılar, sanat ve iş birliği alanlarında ilham verici içerikler üretir ve paylaşır. Amacımız, tekstil atıklarını azaltmak ve geri dönüşümü teşvik ederek daha yaşanabilir bir dünya oluşturmaktır.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2rem;margin:2rem 0;">
+                <img src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=300&q=80" alt="İnsan" style="border-radius:20px;max-width:300px;box-shadow:0 2px 10px rgba(0,0,0,0.08);">
+                <div style="color:white;max-width:400px;font-size:1.1rem;">
+                    <b>Vizyonumuz:</b> Sürdürülebilir bir gelecek için tekstil atıklarını en aza indirmek ve toplumsal farkındalığı artırmak.<br><br>
+                    <b>Misyonumuz:</b> Bilgi paylaşımı, iş birliği ve yenilikçi projelerle tekstil atıklarının çevreye olan etkisini azaltmak.<br><br>
+                    <b>Ekibimiz:</b> Çevreye duyarlı gönüllüler, sanatçılar, mühendisler ve girişimcilerden oluşan bir topluluğuz. Herkesin katkısına açığız!
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:2rem;">
+                <a href="https://instagram.com/threadofchange" target="_blank" style="display:inline-block;background:#8fbc8f;color:white;padding:0.7rem 2rem;border-radius:30px;font-weight:600;text-decoration:none;font-size:1.1rem;box-shadow:0 2px 10px rgba(0,0,0,0.08);">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" style="height:24px;vertical-align:middle;margin-right:0.5rem;">Bizi Instagram'da Takip Edin
+                </a>
+            </div>
+        </section>
+
+        <section id="iletisim" class="section">
+            <div class="section-header">
+                <h1>📞 İletişim</h1>
+                <p>Bizimle iletişime geçmek için aşağıdaki formu doldurabilirsiniz veya e-posta adresimizden ulaşabilirsiniz.</p>
+            </div>
+            <form style="max-width:500px;margin:0 auto;background:white;padding:2rem;border-radius:20px;box-shadow:0 5px 25px rgba(0,0,0,0.08);">
+                <div class="form-group">
+                    <label for="ad">Adınız</label>
+                    <input type="text" id="ad" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="mesaj">Mesajınız</label>
+                    <textarea id="mesaj" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Gönder</button>
+            </form>
+            <div style="text-align:center;margin-top:2rem;color:white;">
+                <b>E-posta:</b> info@threadofchange.com
+            </div>
+        </section>
+
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+                <h2>Giriş Yap</h2>
+                <form onsubmit="event.preventDefault(); alert('Giriş başarılı!'); closeModal('loginModal');">
+                    <div class="form-group">
+                        <label for="login-email">E-posta</label>
+                        <input type="email" id="login-email" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Şifre</label>
+                        <input type="password" id="login-password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Giriş Yap</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="registerModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('registerModal')">&times;</span>
+                <h2>Kayıt Ol</h2>
+                <form id="registerForm" onsubmit="event.preventDefault(); handleRegister();">
+                    <div class="form-group">
+                        <label for="register-name">Ad Soyad</label>
+                        <input type="text" id="register-name" name="name" required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">E-posta</label>
+                        <input type="email" id="register-email" name="email" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Şifre</label>
+                        <input type="password" id="register-password" name="password" required autocomplete="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password2">Şifre (Tekrar)</label>
+                        <input type="password" id="register-password2" name="password2" required autocomplete="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-role">Rol</label>
+                        <select id="register-role" name="role" required>
+                            <option value="">Seçiniz</option>
+                            <option value="kullanici">Kullanıcı</option>
+                            <option value="gönüllü">Gönüllü</option>
+                            <option value="sanatci">Sanatçı</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Kayıt Ol</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // Modal açma/kapama fonksiyonları
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // Kayıt ol formu işlevi
+        function handleRegister() {
+            var name = document.getElementById('register-name').value.trim();
+            var email = document.getElementById('register-email').value.trim();
+            var pass = document.getElementById('register-password').value;
+            var pass2 = document.getElementById('register-password2').value;
+            if (pass !== pass2) {
+                alert('Şifreler eşleşmiyor!');
+                return;
+            }
+            alert('Kayıt başarılı! Hoş geldin, ' + name + '.');
+            closeModal('registerModal');
+        }
+        // Proje/Yazı/Sanat/İşbirliği kartlarına tıklanınca modal açma fonksiyonu
+        function openProjectModal(key) {
+            const modal = document.getElementById(key+'-modal');
+            if(modal) modal.style.display = 'block';
+        }
+        // Menü aşağı kaydırınca gizlensin, yukarı çıkınca görünsün
+        let lastScrollY = window.scrollY;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', function() {
+            if (!header) return;
+            if (window.scrollY > lastScrollY && window.scrollY > 80) {
+                header.style.transform = 'translateY(-120%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            lastScrollY = window.scrollY;
+        });
+        // Karanlık mod toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const darkModeBtn = document.getElementById('darkModeToggle');
+            // Karanlık mod durumu localStorage'da saklanır
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+                if (darkModeBtn) darkModeBtn.innerHTML = '☀️ Aydınlık Mod';
+            } else {
+                document.body.classList.remove('dark-mode');
+                if (darkModeBtn) darkModeBtn.innerHTML = '🌙 Karanlık Mod';
+            }
+            if (darkModeBtn) {
+                darkModeBtn.addEventListener('click', function() {
+                    document.body.classList.toggle('dark-mode');
+                    const isDark = document.body.classList.contains('dark-mode');
+                    localStorage.setItem('darkMode', isDark);
+                    darkModeBtn.innerHTML = isDark ? '☀️ Aydınlık Mod' : '🌙 Karanlık Mod';
+                });
+            }
+        });
+        // Çoklu dil desteği için temel çeviri altyapısı
+        const translations = {
+            tr: {
+                heroTitle: "Tekstil Atıklarına Karşı Birlikte Hareket Edelim",
+                heroDesc: "Dünyamızı ve canlıları tehdit eden tekstil atıkları hakkında farkındalık yaratıyor, yaratıcı çözümler geliştiriyor ve birlikte hareket ediyoruz.",
+                shareProject: "Projenizi Paylaşın",
+                projects: "Projeler",
+                articles: "Yazılar",
+                about: "Hakkımızda",
+                contact: "İletişim",
+                faq: "Sıkça Sorulan Sorular",
+                // ... diğer metinler ...
+            },
+            en: {
+                heroTitle: "Let's Take Action Against Textile Waste Together",
+                heroDesc: "We raise awareness about textile waste threatening our world and living beings, develop creative solutions, and act together.",
+                shareProject: "Share Your Project",
+                projects: "Projects",
+                articles: "Articles",
+                about: "About Us",
+                contact: "Contact",
+                faq: "Frequently Asked Questions",
+            },
+            fr: {
+                heroTitle: "Agissons ensemble contre les déchets textiles",
+                heroDesc: "Nous sensibilisons aux déchets textiles, développons des solutions créatives et agissons ensemble.",
+                shareProject: "Partagez votre projet",
+                projects: "Projets",
+                articles: "Articles",
+                about: "À propos",
+                contact: "Contact",
+                faq: "Questions fréquentes",
+            },
+            es: {
+                heroTitle: "Actuemos juntos contra los residuos textiles",
+                heroDesc: "Concienciamos sobre los residuos textiles, desarrollamos soluciones creativas y actuamos juntos.",
+                shareProject: "Comparte tu proyecto",
+                projects: "Proyectos",
+                articles: "Artículos",
+                about: "Sobre nosotros",
+                contact: "Contacto",
+                faq: "Preguntas frecuentes",
+            },
+            ar: {
+                heroTitle: "لنتحرك معًا ضد نفايات النسيج",
+                heroDesc: "نرفع الوعي حول نفايات النسيج ونطور حلولًا إبداعية ونتحرك معًا.",
+                shareProject: "شارك مشروعك",
+                projects: "المشاريع",
+                articles: "المقالات",
+                about: "معلومات عنا",
+                contact: "اتصل بنا",
+                faq: "الأسئلة الشائعة",
+            },
+            de: {
+                heroTitle: "Gemeinsam gegen Textilabfälle handeln",
+                heroDesc: "Wir schaffen Bewusstsein für Textilabfälle, entwickeln kreative Lösungen und handeln gemeinsam.",
+                shareProject: "Projekt teilen",
+                projects: "Projekte",
+                articles: "Artikel",
+                about: "Über uns",
+                contact: "Kontakt",
+                faq: "Häufig gestellte Fragen",
+            },
+            zh: {
+                heroTitle: "共同应对纺织废弃物",
+                heroDesc: "我们提高对纺织废弃物的认识，开发创新解决方案，并共同采取行动。",
+                shareProject: "分享您的项目",
+                projects: "项目",
+                articles: "文章",
+                about: "关于我们",
+                contact: "联系",
+                faq: "常见问题",
+            },
+            ja: {
+                heroTitle: "繊維廃棄物に一緒に立ち向かおう",
+                heroDesc: "繊維廃棄物への意識を高め、創造的な解決策を開発し、共に行動します。",
+                shareProject: "プロジェクトを共有する",
+                projects: "プロジェクト",
+                articles: "記事",
+                about: "私たちについて",
+                contact: "お問い合わせ",
+                faq: "よくある質問",
+            },
+            ko: {
+                heroTitle: "섬유 폐기물에 함께 대응합시다",
+                heroDesc: "섬유 폐기물에 대한 인식을 높이고 창의적인 해결책을 개발하며 함께 행동합니다.",
+                shareProject: "프로젝트 공유하기",
+                projects: "프로젝트",
+                articles: "기사",
+                about: "회사 소개",
+                contact: "연락처",
+                faq: "자주 묻는 질문",
+            },
+        };
+
+        function setLanguage(lang) {
+            const t = translations[lang] || translations['tr'];
+            // Hero
+            document.querySelector('.hero h1').innerText = t.heroTitle;
+            document.querySelector('.hero p').innerText = t.heroDesc;
+            const shareBtn = document.querySelector('.hero .btn');
+            if (shareBtn) shareBtn.childNodes[1].textContent = ' ' + t.shareProject;
+
+            // Menü
+            const navs = [
+                { sel: ".nav-link[onclick=\"showSection('anasayfa')\"]", text: {tr:'🏠 Ana Sayfa',en:'🏠 Home',fr:'🏠 Accueil',es:'🏠 Inicio',ar:'🏠 الصفحة الرئيسية',de:'🏠 Start',zh:'🏠 首页',ja:'🏠 ホーム',ko:'🏠 홈'} },
+                { sel: ".nav-link[onclick=\"showSection('projeler')\"]", text: t.projects },
+                { sel: ".nav-link[onclick=\"showSection('yazilar')\"]", text: t.articles },
+                { sel: ".nav-link[onclick=\"showSection('sanat')\"]", text: '🎨 ' + (t.art || 'Sanat') },
+                { sel: ".nav-link[onclick=\"showSection('fikirler')\"]", text: '💡 ' + (t.ideas || 'Fikirler') },
+                { sel: ".nav-link[onclick=\"showSection('isbirligi')\"]", text: '🤝 ' + (t.collab || 'İş Birliği') },
+                { sel: ".nav-link[onclick=\"showSection('bilgi')\"]", text: '📚 ' + (t.knowledge || 'Bilgi') },
+                { sel: ".nav-link[onclick=\"showSection('sss')\"]", text: '❓ ' + t.faq },
+                { sel: ".nav-link[onclick=\"showSection('hakkimizda')\"]", text: 'ℹ️ ' + t.about },
+                { sel: ".nav-link[onclick=\"showSection('iletisim')\"]", text: '📞 ' + t.contact }
+            ];
+            navs.forEach((n,i) => {
+                const el = document.querySelector(n.sel);
+                if (el) el.innerText = typeof n.text === 'string' ? n.text : (n.text[lang]||n.text['tr']);
+            });
+
+            // Başlık
+            document.title = 'Thread of Change - ' + (t.heroTitle || 'Tekstil Atıkları Farkındalık Platformu');
+
+            // SSS başlığı
+            const sssHeader = document.querySelector('#sss .section-header h1');
+            if (sssHeader) sssHeader.innerText = '❓ ' + (t.faq || 'SSS');
+
+            // Hakkımızda başlığı
+            const aboutHeader = document.querySelector('#hakkimizda .section-header h1');
+            if (aboutHeader) aboutHeader.innerText = 'ℹ️ ' + (t.about || 'Hakkımızda');
+
+            // İletişim başlığı
+            const contactHeader = document.querySelector('#iletisim .section-header h1');
+            if (contactHeader) contactHeader.innerText = '📞 ' + (t.contact || 'İletişim');
+
+            // Kayıt/Giriş butonları
+            const loginBtn = document.querySelector('.auth-buttons .btn-secondary');
+            if (loginBtn) loginBtn.innerHTML = '<span>👤</span> ' + (t.login || 'Giriş Yap');
+            const registerBtn = document.querySelector('.auth-buttons .btn-primary');
+            if (registerBtn) registerBtn.innerHTML = '<span>✨</span> ' + (t.register || 'Kayıt Ol');
+
+            // LocalStorage'a kaydet
+            localStorage.setItem('lang', lang);
+            // Selectbox güncelle
+            const select = document.getElementById('languageSelect');
+            if (select) select.value = lang;
+        }
+
+        document.getElementById('languageSelect').addEventListener('change', function(e) {
+            setLanguage(e.target.value);
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dil tercihi localStorage'dan yüklenir
+            const lang = localStorage.getItem('lang') || 'tr';
+            setLanguage(lang);
+            // Sayfa ilk yüklendiğinde "Ana Sayfa" sekmesini aktif olarak ayarla
+            showSection('anasayfa');
+        });
+
+        /**
+         * Belirtilen ID'ye sahip bölümü gösterir ve diğerlerini gizler.
+         * Ayrıca ilgili navigasyon linkini aktif olarak işaretler.
+         * @param {string} sectionId Gösterilecek bölümün ID'si
+         */
+        function showSection(sectionId) {
+            // 1. Tüm bölümleri (section) gizle
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 2. Tıklanan sekmeye ait bölümü göster
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // 3. Tüm navigasyon linklerindeki 'active' sınıfını kaldır
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // 4. Tıklanan sekmeye ait navigasyon linkine 'active' sınıfını ekle
+            const targetLink = document.querySelector(`.nav-link[onclick="showSection('${sectionId}')"]`);
+            if (targetLink) {
+                targetLink.classList.add('active');
+            }
+
+            // 5. Mobil menü açıksa, bir sekmeye tıklandığında menüyü kapat
+            const mobileNav = document.getElementById('navLinks');
+            if (mobileNav.classList.contains('show')) {
+                mobileNav.classList.remove('show');
+            }
+        }
+
+        /**
+         * Mobil menüyü açıp kapatır.
+         */
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('show');
+        }
+
+        // Modal açma/kapama fonksiyonları
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if(modal) modal.style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if(modal) modal.style.display = 'none';
+        }
+
+        // Countdown Timer (Geri Sayım)
+        // Not: Tarih, gelecekteki bir Dünya Çevre Günü'ne (5 Haziran) ayarlanmıştır.
+        const currentYear = new Date().getFullYear();
+        let targetDate = new Date(`June 5, ${currentYear} 00:00:00`);
+        // Eğer bu yılın 5 Haziran'ı geçtiyse, gelecek yılınkini hedefle
+        if (new Date() > targetDate) {
+            targetDate = new Date(`June 5, ${currentYear + 1} 00:00:00`);
+        }
+        const countdownDate = targetDate.getTime();
+
+        const countdownFunction = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("countdown").innerHTML = "<div class='celebration'>🎉 Dünya Çevre Günü Kutlu Olsun! 🎉</div>";
+            }
+        }, 1000);
+
+    </script>
+</body>
+</html>
